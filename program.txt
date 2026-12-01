@@ -17,6 +17,6 @@ Luni     | 19:00 – 22:00+ | minim 3 ore
 Marți    | 19:00 – 22:00+ | minim 3 ore
 Miercuri | 19:00 – 22:00+ | minim 3 ore
 Joi      | 19:00 – 22:00+ | minim 3 ore
-Vineri   | Liber.         | posibil dupa 23
-Sâmbătă  | Flexibil       | posibil Liber
+Vineri   | Liber.         | Liber !
+Sâmbătă  | Dupa ora 22:00 | posibil Liber
 Duminică | Flexibil       | posibil Liber
