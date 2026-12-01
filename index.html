@@ -129,6 +129,27 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* Collection gallery */
 .gal-band{background:#0a0718;padding-top:0}
 .gal-sub{margin:10px auto 0;max-width:36em;text-align:center;color:var(--soft)}
+/* Compact teaser card on the page; the full grid lives in a full-screen panel */
+.gal-teaser{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:20px;padding:22px 26px;border-radius:20px;
+  background:var(--panel);border:2px solid rgba(155,61,255,.55);box-shadow:0 0 22px rgba(155,61,255,.3)}
+.gal-teaser .sched-title{text-align:left}
+.gal-teaser .gal-sub{margin:6px 0 0;text-align:left}
+.gal-peek{display:flex;padding:0;border:0;background:none;cursor:pointer}
+.gal-peek img{width:74px;height:74px;object-fit:cover;border-radius:12px;border:2px solid var(--panel);box-shadow:0 0 12px rgba(30,139,255,.45);margin-left:-22px;transition:transform .15s}
+.gal-peek img:first-child{margin-left:0}
+.gal-peek:hover img{transform:translateY(-3px)}
+.gal-open{min-height:48px;padding:12px 26px;border-radius:999px;border:0;color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(90deg,var(--purple),var(--blue));box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 0 20px rgba(30,139,255,.5);transition:transform .15s}
+.gal-open:hover{transform:translateY(-2px)}
+.gal-open:focus-visible,.gal-peek:focus-visible,.gal-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gal-panel{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#05040c}
+.gal-panel[hidden]{display:none}
+.gal-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);border-bottom:1px solid rgba(155,61,255,.35)}
+.gal-panel-head h2{margin:0;font:400 clamp(26px,4vw,36px)/1.1 "Lilita One",Impact,sans-serif}
+.gal-panel-head h2 b{font-weight:400;color:var(--blue)}
+.gal-close{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.5);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.gal-panel-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px max(5vw,16px) 40px}
+.gal-panel-body .gal,.gal-panel-body .gal-filters{max-width:1240px;margin-inline:auto}
 .gal-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .gal-filters button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid rgba(155,61,255,.6);background:transparent;color:#fff;
   font:700 15px Rubik,sans-serif;cursor:pointer;transition:background .15s,box-shadow .15s}
@@ -198,6 +219,12 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .day .note{grid-column:2}
 }
 @media(max-width:600px){
+  .gal-teaser{grid-template-columns:minmax(0,1fr) auto;padding:18px}
+  .gal-teaser-txt{grid-column:1/-1}
+  .gal-open{justify-self:end}
+  .gal-peek img{width:58px;height:58px;margin-left:-18px}
+  .gal-panel-body .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gal-panel-body .gal button{border-radius:10px}
   .collab{grid-template-columns:minmax(0,1fr)}
   .collab-bricks{height:150px}
   .collab-bricks svg{width:90px;height:90px;margin-left:-45px}
@@ -282,13 +309,29 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 <section class="band gal-band" id="colectie" aria-labelledby="gal-title">
   <div class="wrap">
-    <h2 class="sched-title" id="gal-title">Colecția <b>mea</b></h2>
-    <p class="gal-sub">Seturile mele LEGO, pe categorii. Apasă pe o poză ca s-o vezi mare.</p>
+    <div class="gal-teaser">
+      <div class="gal-teaser-txt">
+        <h2 class="sched-title" id="gal-title">Colecția <b>mea</b></h2>
+        <p class="gal-sub" id="gal-count">Seturile mele LEGO, pe categorii.</p>
+      </div>
+      <button class="gal-peek" id="gal-peek" type="button" aria-label="Deschide colecția"></button>
+      <button class="gal-open" id="gal-open" type="button">Vezi colecția</button>
+    </div>
+  </div>
+</section>
+
+<div class="gal-panel" id="gal-panel" role="dialog" aria-modal="true" aria-labelledby="gal-panel-title" hidden>
+  <div class="gal-panel-head">
+    <h2 id="gal-panel-title">Colecția <b>mea</b></h2>
+    <button class="gal-close" id="gal-close" type="button" aria-label="Închide colecția">&times;</button>
+  </div>
+  <div class="gal-panel-body">
+    <p class="gal-sub">Alege o categorie. Apasă pe o poză ca s-o vezi mare.</p>
     <div class="gal-filters" id="gal-filters" role="group" aria-label="Alege categoria"></div>
     <div class="gal" id="gal"></div>
     <button class="gal-more" id="gal-more" type="button" hidden>Arată mai multe</button>
   </div>
-</section>
+</div>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" id="lb-close" type="button" aria-label="Închide">&times;</button>
@@ -705,7 +748,31 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
     galReset();
   });
   galMore.addEventListener("click", galAdd);
-  galReset();
+
+  // Teaser: count + a few preview thumbnails; the grid is built on first open
+  const panel = document.getElementById("gal-panel");
+  const openBtn = document.getElementById("gal-open");
+  document.getElementById("gal-count").textContent = `${GALLERY.length} de poze cu seturile mele LEGO, pe categorii.`;
+  openBtn.textContent = `Vezi colecția (${GALLERY.length})`;
+  const peekPicks = [0, 1, 2, 3].map(k => GALLERY[Math.floor(k * GALLERY.length / 4)]).filter(Boolean);
+  document.getElementById("gal-peek").innerHTML = peekPicks
+    .map(g => `<img src="gallery/thumb/${g[0]}.webp" alt="" loading="lazy" decoding="async">`).join("");
+  let panelOpener = null;
+  const openPanel = e => {
+    if (!gal.children.length) galReset();
+    panelOpener = e.currentTarget;
+    panel.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("gal-close").focus();
+  };
+  const closePanel = () => {
+    panel.hidden = true;
+    document.body.style.overflow = "";
+    if (panelOpener) panelOpener.focus();
+  };
+  openBtn.addEventListener("click", openPanel);
+  document.getElementById("gal-peek").addEventListener("click", openPanel);
+  document.getElementById("gal-close").addEventListener("click", closePanel);
 
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
@@ -721,7 +788,7 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
     const nxt = list[(lbIndex + 1) % list.length];
     new Image().src = `gallery/full/${nxt[0]}.webp`; // preload the next one
   };
-  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+  const closeLb = () => { lb.hidden = true; if (panel.hidden) document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
   gal.addEventListener("click", e => {
     const b = e.target.closest("button[data-i]");
     if (!b) return;
@@ -740,7 +807,7 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
     if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
   });
   document.addEventListener("keydown", e => {
-    if (lb.hidden) return;
+    if (lb.hidden) { if (e.key === "Escape" && !panel.hidden) closePanel(); return; }
     if (e.key === "Escape") closeLb();
     if (e.key === "ArrowRight") lbShow(lbIndex + 1);
     if (e.key === "ArrowLeft") lbShow(lbIndex - 1);
