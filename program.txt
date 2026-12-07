@@ -13,10 +13,10 @@
 
 Mesaj:
 
-Luni     | 19:00 – 22:00+ | minim 3 ore
-Marți    | 19:00 – 22:00+ | minim 3 ore
-Miercuri | 19:00 – 22:00+ | minim 3 ore
+Luni     | 19:00 – 22:00+ | It's Monday!
+Marți    | Liber :(       | No stream!
+Miercuri | 21:00.         | minim 3 ore
 Joi      | 19:00 – 22:00+ | minim 3 ore
 Vineri   | Liber.         | Liber !
-Sâmbătă  | Dupa ora 22:00 | See you There!
+Sâmbătă  |Flexibil.       | See you There!
 Duminică | Flexibil       | posibil Liber
