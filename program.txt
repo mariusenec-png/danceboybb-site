@@ -15,8 +15,8 @@ Mesaj:
 
 Luni     | 19:00 – 22:00+ | It's Monday!
 Marți    | Liber :(       | No stream!
-Miercuri | 21:00.         | minim 3 ore
-Joi      | 19:00 – 22:00+ | minim 3 ore
-Vineri   | Liber.         | Liber !
-Sâmbătă  |Flexibil.       | See you There!
-Duminică | Flexibil       | posibil Liber
+Miercuri | 22:00 +        | Let's go!
+Joi      | 19:00 – 22:00+ | Prepare for Friday!
+Vineri   | 19:00 - 22:00+ | Weekend!
+Sâmbătă  | 16:00 +        | Long Stream !
+Duminică | Sunday Vibes   | See you there!
