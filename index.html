@@ -217,6 +217,8 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .day{display:grid;grid-template-columns:7.5em 1fr;align-items:center;text-align:start;padding:14px 18px}
   .day .hrs{margin:0}
   .day .note{grid-column:2}
+  .day h3{grid-row:span 2;align-self:center}
+  .day .note{font-size:14px}
 }
 @media(max-width:600px){
   .gal-teaser{grid-template-columns:minmax(0,1fr) auto;padding:18px}
@@ -236,6 +238,16 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .grid{grid-template-columns:minmax(0,1fr);gap:14px}
   .badge{min-height:74px;padding:12px 16px}
   .brick.far{display:none}
+  /* Phone: centre headings, short texts and buttons so every block lines up on the middle axis */
+  .gal-teaser{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .gal-teaser .sched-title,.gal-teaser .gal-sub{text-align:center}
+  .gal-open{width:100%;max-width:340px}
+  .collab{text-align:center}
+  .collab-actions{flex-direction:column;align-items:center}
+  .collab-cta,.collab-copy{width:100%;max-width:340px;justify-content:center}
+  .about-note h2,.about-note .sign{text-align:center}
+  .about-note .note-cta{display:flex;justify-content:center}
+  .tag{padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){.brick,.collab-bricks svg{animation:none}.badge,.gal button{transition:none}.badge.is-live,.badge.is-live .onair,.onair::before,.live.on,.live.on::before{animation:none}}
 </style>
