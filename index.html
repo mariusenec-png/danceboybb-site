@@ -109,7 +109,10 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sched-band{background:#0a0718;padding-top:0}
 .sched-title{margin:0;text-align:center;font:400 clamp(32px,5vw,46px)/1.05 "Lilita One",Impact,sans-serif;text-shadow:0 0 22px rgba(155,61,255,.6)}
 .sched-title b{font-weight:400;color:var(--blue)}
-.next{margin:10px auto 0;text-align:center;font-weight:700;font-size:17px;color:#fff}
+/* Next live line + countdown: sits in the hero, under the tagline, above the social bricks */
+.next{width:fit-content;max-width:100%;margin:16px auto 0;padding:8px 18px;border-radius:999px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;color:#fff;background:rgba(13,10,29,.72);border:1px solid rgba(155,61,255,.55);box-shadow:0 0 18px rgba(155,61,255,.3)}
+.next:empty{display:none}
+@media(max-width:600px){.next{border-radius:16px;padding:8px 14px;font-size:15px}}
 .next span{color:var(--pink);white-space:nowrap}
 .sched{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .day{position:relative;padding:18px 10px 16px;border-radius:10px;text-align:center;background:var(--c);
@@ -370,6 +373,7 @@ a.badge:hover{transform:translateY(-3px)}
     <h1 class="word">Danceboy<b>BB</b></h1>
     <span class="live" id="onair-hero">LIVE</span>
     <p class="tag">Live-uri cu gaming și distracție. Toate locurile unde mă găsești, într-o singură pagină.</p>
+    <p class="next" id="next"></p>
   </div>
 </header>
 
@@ -396,7 +400,6 @@ a.badge:hover{transform:translateY(-3px)}
 <section class="band sched-band" id="program" aria-labelledby="sched-title">
   <div class="wrap">
     <h2 class="sched-title" id="sched-title">Programul de <b>live</b></h2>
-    <p class="next" id="next"></p>
     <p class="msg" id="msg" hidden></p>
     <p class="sched-hint">Apasă pe o zi ca să vezi detaliile.</p>
     <ol class="sched" id="sched"></ol>
