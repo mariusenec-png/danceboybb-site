@@ -14,9 +14,9 @@
 Mesaj:
 
 Luni     | 20:00 – 22:00+ | It's Monday!
-Marți    | 21:00          | Go Go
-Miercuri | 22:00 +        | Let's go!
+Marți    | 22:00          | Go Go
+Miercuri | 22:00.         | Let's go!
 Joi      | 20:00 – 23:00+ | Prepare for Friday!
 Vineri   | 19:00 - 22:00+ | Weekend!
-Sâmbătă  | 16:00 +        | Long Stream !
+Sâmbătă  | 15:00 +        | Long Stream !
 Duminică | Sunday Vibes   | See you there!
