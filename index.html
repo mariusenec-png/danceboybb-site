@@ -167,6 +167,10 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gal button:focus-visible,.lb-close:focus-visible,.lb-nav:focus-visible,.gal-filters button:focus-visible,.gal-more:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .gal img.tall{object-fit:contain;background:#07050f}
+.gal.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.gal.wall img{aspect-ratio:1672/941}
+.gal-filters[hidden]{display:none}
+@media(max-width:600px){.gal.wall{grid-template-columns:minmax(0,1fr);gap:14px}}
 .gal-more{display:block;margin:24px auto 0;min-height:48px;padding:12px 26px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:#fff;
   font:700 16px Rubik,sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(30,139,255,.45)}
 .gal-more:hover{background:rgba(30,139,255,.2)}
@@ -407,31 +411,15 @@ a.badge:hover{transform:translateY(-3px)}
   </div>
 </section>
 
-<section class="band gal-band" id="colectie" aria-labelledby="gal-title" hidden><!-- collection hidden for now; remove "hidden" to show it again -->
+<section class="band gal-band" id="colectie" aria-labelledby="gal-title">
   <div class="wrap">
-    <div class="gal-teaser">
-      <div class="gal-teaser-txt">
-        <h2 class="sched-title" id="gal-title">Colecția <b>mea</b></h2>
-        <p class="gal-sub" id="gal-count">Seturile mele LEGO, pe categorii.</p>
-      </div>
-      <button class="gal-peek" id="gal-peek" type="button" aria-label="Deschide colecția"></button>
-      <button class="gal-open" id="gal-open" type="button">Vezi colecția</button>
-    </div>
-  </div>
-</section>
-
-<div class="gal-panel" id="gal-panel" role="dialog" aria-modal="true" aria-labelledby="gal-panel-title" hidden>
-  <div class="gal-panel-head">
-    <h2 id="gal-panel-title">Colecția <b>mea</b></h2>
-    <button class="gal-close" id="gal-close" type="button" aria-label="Închide colecția">&times;</button>
-  </div>
-  <div class="gal-panel-body">
-    <p class="gal-sub">Alege o categorie. Apasă pe o poză ca s-o vezi mare.</p>
-    <div class="gal-filters" id="gal-filters" role="group" aria-label="Alege categoria"></div>
-    <div class="gal" id="gal"></div>
+    <h2 class="sched-title" id="gal-title">Colecția <b>mea</b></h2>
+    <p class="gal-sub">Pereții cu seturile mele LEGO. Apasă pe o poză ca s-o vezi mare.</p>
+    <div class="gal-filters" id="gal-filters" role="group" aria-label="Alege categoria" hidden></div>
+    <div class="gal wall" id="gal"></div>
     <button class="gal-more" id="gal-more" type="button" hidden>Arată mai multe</button>
   </div>
-</div>
+</section>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" id="lb-close" type="button" aria-label="Închide">&times;</button>
@@ -527,136 +515,13 @@ a.badge:hover{transform:translateY(-3px)}
 
   // Collection photos: gallery/thumb/<id>.webp (grid) and gallery/full/<id>.webp (lightbox)
   const GALLERY_CATS = {
-    strada: "Speed Champions",
-    curse: "Curse și F1",
-    technic: "Technic",
-    offroad: "Monster Jam și off-road",
-    starwars: "Star Wars",
-    marvel: "Marvel",
-    fortnite: "Fortnite",
-    altele: "Altele"
+    perete: "Colecția mea LEGO"
   };
   const GALLERY_PAGE = 24; // photos shown at once, "Arată mai multe" adds the next ones
   // [photo id, category, thumbnail width, thumbnail height]
   const GALLERY = [
-    ["0428","strada",640,427],
-    ["0430","strada",640,427],
-    ["0431","strada",640,427],
-    ["0433","strada",640,427],
-    ["0434","strada",640,427],
-    ["0437","strada",640,427],
-    ["0439","strada",640,427],
-    ["0447","strada",640,427],
-    ["0449","strada",640,427],
-    ["0486","strada",640,427],
-    ["0489","strada",640,427],
-    ["0493","strada",640,427],
-    ["0495","strada",640,427],
-    ["0496","strada",640,427],
-    ["0498","strada",640,427],
-    ["0500","strada",640,427],
-    ["0501","strada",640,427],
-    ["0503","strada",640,427],
-    ["0504","strada",640,427],
-    ["0506","strada",640,427],
-    ["0512","strada",640,427],
-    ["0513","strada",640,427],
-    ["0524","strada",640,427],
-    ["0527","strada",640,427],
-    ["0528","strada",640,427],
-    ["0530","strada",640,427],
-    ["0533","strada",640,427],
-    ["0448","curse",640,427],
-    ["0455","curse",640,427],
-    ["0457","curse",640,427],
-    ["0460","curse",640,427],
-    ["0465","curse",640,427],
-    ["0467","curse",640,427],
-    ["0469","curse",640,427],
-    ["0471","curse",640,427],
-    ["0473","curse",640,427],
-    ["0475","curse",640,427],
-    ["0477","curse",640,427],
-    ["0478","curse",640,427],
-    ["0480","curse",640,427],
-    ["0481","curse",640,427],
-    ["0484","curse",640,427],
-    ["0520","curse",640,427],
-    ["0569","curse",640,427],
-    ["0576","curse",640,427],
-    ["0577","curse",640,427],
-    ["0579","curse",640,427],
-    ["0581","curse",640,427],
-    ["0583","curse",640,427],
-    ["0587","curse",640,427],
-    ["0589","curse",640,427],
-    ["0591","curse",640,427],
-    ["0593","curse",640,427],
-    ["0600","curse",640,427],
-    ["0607","curse",640,427],
-    ["0619","curse",640,427],
-    ["0628","curse",640,427],
-    ["0631","curse",640,427],
-    ["0638","curse",640,427],
-    ["0644","curse",640,427],
-    ["0645","curse",640,427],
-    ["0646","curse",640,427],
-    ["0648","curse",640,427],
-    ["0667","curse",640,427],
-    ["0559","technic",640,427],
-    ["0565","technic",640,427],
-    ["0608","technic",640,427],
-    ["0610","technic",640,427],
-    ["0612","technic",640,427],
-    ["0623","technic",640,427],
-    ["0626","technic",640,427],
-    ["0633","technic",640,427],
-    ["0639","technic",640,427],
-    ["0641","technic",640,427],
-    ["0652","technic",640,427],
-    ["0653","technic",640,427],
-    ["0656","technic",640,427],
-    ["0657","technic",640,427],
-    ["0661","technic",640,427],
-    ["0663","technic",640,427],
-    ["0678","technic",640,427],
-    ["0711","technic",640,427],
-    ["0712","technic",640,427],
-    ["0516","offroad",640,427],
-    ["0522","offroad",640,427],
-    ["0526","offroad",640,427],
-    ["0544","offroad",640,427],
-    ["0550","offroad",640,427],
-    ["0551","offroad",640,427],
-    ["0552","offroad",640,427],
-    ["0553","offroad",640,427],
-    ["0684","offroad",640,427],
-    ["0548","starwars",640,427],
-    ["0757","starwars",427,640],
-    ["0761","starwars",427,640],
-    ["0763","starwars",427,640],
-    ["0714","marvel",640,427],
-    ["0716","marvel",427,640],
-    ["0719","marvel",427,640],
-    ["0725","marvel",427,640],
-    ["0727","marvel",427,640],
-    ["0729","marvel",640,427],
-    ["0730","marvel",427,640],
-    ["0743","marvel",640,427],
-    ["0746","marvel",427,640],
-    ["0751","marvel",640,427],
-    ["0535","fortnite",640,427],
-    ["0537","fortnite",640,427],
-    ["0541","fortnite",640,427],
-    ["0542","fortnite",640,427],
-    ["0688","fortnite",427,640],
-    ["0694","fortnite",427,640],
-    ["0699","fortnite",640,427],
-    ["0700","fortnite",427,640],
-    ["0708","fortnite",640,427],
-    ["0614","altele",427,640],
-    ["0635","altele",640,427],
-    ["0756","altele",427,640]
+    ["wall-1", "perete", 900, 507, "Raft cu căștile F1 și Star Wars, motociclete Technic, Marvel, Game Boy și clădirea Daily Bugle"],
+    ["wall-2", "perete", 900, 507, "Perete cu mașini Speed Champions, vitrine cu seturi și tablourile cu mașini Technic și F1"]
   ];
 
   // Floating bricks: x/y in %, size in px, colour, rotation, float duration
@@ -913,7 +778,7 @@ a.badge:hover{transform:translateY(-3px)}
   const gal = document.getElementById("gal");
   const galMore = document.getElementById("gal-more");
   const galFilters = document.getElementById("gal-filters");
-  const altFor = g => `Set LEGO din categoria ${GALLERY_CATS[g[1]]}`;
+  const altFor = g => g[4] || `Set LEGO din categoria ${GALLERY_CATS[g[1]]}`;
   let galCat = "all";
   let galShown = 0;
   const galList = () => galCat === "all" ? GALLERY : GALLERY.filter(g => g[1] === galCat);
@@ -940,30 +805,10 @@ a.badge:hover{transform:translateY(-3px)}
   });
   galMore.addEventListener("click", galAdd);
 
-  // Teaser: count + a few preview thumbnails; the grid is built on first open
-  const panel = document.getElementById("gal-panel");
-  const openBtn = document.getElementById("gal-open");
-  document.getElementById("gal-count").textContent = `${GALLERY.length} de poze cu seturile mele LEGO, pe categorii.`;
-  openBtn.textContent = `Vezi colecția (${GALLERY.length})`;
-  const peekPicks = [0, 1, 2, 3].map(k => GALLERY[Math.floor(k * GALLERY.length / 4)]).filter(Boolean);
-  document.getElementById("gal-peek").innerHTML = peekPicks
-    .map(g => `<img src="gallery/thumb/${g[0]}.webp" alt="" loading="lazy" decoding="async">`).join("");
-  let panelOpener = null;
-  const openPanel = e => {
-    if (!gal.children.length) galReset();
-    panelOpener = e.currentTarget;
-    panel.hidden = false;
-    document.body.style.overflow = "hidden";
-    document.getElementById("gal-close").focus();
-  };
-  const closePanel = () => {
-    panel.hidden = true;
-    document.body.style.overflow = "";
-    if (panelOpener) panelOpener.focus();
-  };
-  openBtn.addEventListener("click", openPanel);
-  document.getElementById("gal-peek").addEventListener("click", openPanel);
-  document.getElementById("gal-close").addEventListener("click", closePanel);
+  // The photos are shown directly in the section (no full-screen panel)
+  const panel = { hidden: true };
+  const closePanel = () => {};
+  galReset();
 
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
