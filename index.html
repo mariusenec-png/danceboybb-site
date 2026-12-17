@@ -186,6 +186,20 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:600px){.lightbox{padding:16px 8px 70px}.lb-nav{top:auto;bottom:10px;margin-top:0}.lb-cap{bottom:24px}}
 
 /* Partnerships - neon card with a stack of bricks clicking together */
+.tip-band{background:#0a0718}
+.tip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:center;padding:clamp(20px,3.5vw,32px);border-radius:22px;
+  background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#ffc83d,var(--pink),var(--purple)) border-box;border:2px solid transparent;
+  box-shadow:0 0 30px rgba(255,200,61,.22),0 0 50px rgba(255,63,208,.15)}
+.tip-brick{width:86px;height:86px;color:var(--c);filter:drop-shadow(0 0 14px rgba(255,200,61,.7));animation:snap 2.4s ease-in-out infinite}
+.tip h2{margin:0;font:400 clamp(28px,4.5vw,40px)/1.05 "Lilita One",Impact,sans-serif;text-shadow:0 0 22px rgba(255,200,61,.45)}
+.tip h2 b{font-weight:400;color:#ffc83d}
+.tip p{margin:10px 0 0;color:#e6e3f5}
+.tip-actions{text-align:center}
+.tip-cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;text-decoration:none;color:#1a1030;font-weight:700;font-size:17px;white-space:nowrap;
+  background:linear-gradient(90deg,#ffc83d,#ff8a3d);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 0 24px rgba(255,200,61,.55);transition:transform .15s}
+.tip-cta:hover{transform:translateY(-2px)}
+.tip-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tip .tip-note{margin-top:8px;font-size:13px;color:var(--soft)}
 .collab-band{background:#0a0718;padding-top:0}
 .collab{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;
   padding:clamp(24px,4vw,40px);border-radius:22px;background:var(--panel);
@@ -234,6 +248,8 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .gal-peek img{width:58px;height:58px;margin-left:-18px}
   .gal-panel-body .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gal-panel-body .gal button{border-radius:10px}
+  .tip{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .tip-brick{width:70px;height:70px}
   .collab{grid-template-columns:minmax(0,1fr)}
   .collab-bricks{height:150px}
   .collab-bricks svg{width:90px;height:90px;margin-left:-45px}
@@ -256,7 +272,7 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .about-note .note-cta{display:flex;justify-content:center}
   .tag{padding-inline:6px}
 }
-@media(prefers-reduced-motion:reduce){.brick,.collab-bricks svg{animation:none}.badge,.gal button{transition:none}.badge.is-live,.badge.is-live .onair,.onair::before,.live.on,.live.on::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.brick,.collab-bricks svg,.tip-brick{animation:none}.badge,.gal button{transition:none}.badge.is-live,.badge.is-live .onair,.onair::before,.live.on,.live.on::before{animation:none}}
 
 /* ===== Social buttons as 3D 1x4 LEGO bricks that interlock into a staggered tower =====
    --w = brick width, --p = stud pitch (w/4), --d = depth of the oblique 3D faces. Bricks alternate half a pitch left/right so every stud
@@ -428,6 +444,22 @@ a.badge:hover{transform:translateY(-3px)}
   <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Poza următoare">&#8250;</button>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
+
+<section class="band tip-band" id="sustine" aria-labelledby="tip-title">
+  <div class="wrap">
+    <div class="tip">
+      <svg class="tip-brick" aria-hidden="true" style="--c:#ffc83d"><use href="#brick"/></svg>
+      <div class="tip-txt">
+        <h2 id="tip-title">Susține <b>live-urile</b></h2>
+        <p>Îți plac live-urile? Orice tip, cât de mic, mă ajută să adaug piese noi în setup și în colecție. Mulțumesc din suflet!</p>
+      </div>
+      <div class="tip-actions">
+        <a class="tip-cta" href="https://www.tipeeestream.com/danceboybb/donation" target="_blank" rel="noopener">Trimite un tip <span aria-hidden="true">↗</span></a>
+        <p class="tip-note">Plata se face pe TipeeeStream. Suma o alegi tu.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band collab-band" id="parteneriate" aria-labelledby="collab-title">
   <div class="wrap">
