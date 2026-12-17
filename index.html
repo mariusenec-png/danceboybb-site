@@ -186,7 +186,7 @@ a.live.on:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:600px){.lightbox{padding:16px 8px 70px}.lb-nav{top:auto;bottom:10px;margin-top:0}.lb-cap{bottom:24px}}
 
 /* Partnerships - neon card with a stack of bricks clicking together */
-.tip-band{background:#0a0718}
+.tip-band{background:#0a0718;padding-top:0}
 .tip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:center;padding:clamp(20px,3.5vw,32px);border-radius:22px;
   background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#ffc83d,var(--pink),var(--purple)) border-box;border:2px solid transparent;
   box-shadow:0 0 30px rgba(255,200,61,.22),0 0 50px rgba(255,63,208,.15)}
@@ -427,6 +427,22 @@ a.badge:hover{transform:translateY(-3px)}
   </div>
 </section>
 
+<section class="band tip-band" id="sustine" aria-labelledby="tip-title">
+  <div class="wrap">
+    <div class="tip">
+      <svg class="tip-brick" aria-hidden="true" style="--c:#ffc83d"><use href="#brick"/></svg>
+      <div class="tip-txt">
+        <h2 id="tip-title">Susține <b>live-urile</b></h2>
+        <p>Îți plac live-urile? Orice tip, cât de mic, mă ajută să adaug piese noi în setup și în colecție. Mulțumesc din suflet!</p>
+      </div>
+      <div class="tip-actions">
+        <a class="tip-cta" href="https://www.tipeeestream.com/danceboybb/donation" target="_blank" rel="noopener">Trimite un tip <span aria-hidden="true">↗</span></a>
+        <p class="tip-note">Plata se face pe TipeeeStream. Suma o alegi tu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band gal-band" id="colectie" aria-labelledby="gal-title">
   <div class="wrap">
     <h2 class="sched-title" id="gal-title">Colecția <b>mea</b></h2>
@@ -444,22 +460,6 @@ a.badge:hover{transform:translateY(-3px)}
   <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Poza următoare">&#8250;</button>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
-
-<section class="band tip-band" id="sustine" aria-labelledby="tip-title">
-  <div class="wrap">
-    <div class="tip">
-      <svg class="tip-brick" aria-hidden="true" style="--c:#ffc83d"><use href="#brick"/></svg>
-      <div class="tip-txt">
-        <h2 id="tip-title">Susține <b>live-urile</b></h2>
-        <p>Îți plac live-urile? Orice tip, cât de mic, mă ajută să adaug piese noi în setup și în colecție. Mulțumesc din suflet!</p>
-      </div>
-      <div class="tip-actions">
-        <a class="tip-cta" href="https://www.tipeeestream.com/danceboybb/donation" target="_blank" rel="noopener">Trimite un tip <span aria-hidden="true">↗</span></a>
-        <p class="tip-note">Plata se face pe TipeeeStream. Suma o alegi tu.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="band collab-band" id="parteneriate" aria-labelledby="collab-title">
   <div class="wrap">
